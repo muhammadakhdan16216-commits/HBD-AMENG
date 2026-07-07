@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Amel, dengan Cinta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF4EC;
+    --paper:#FFFDF9;
+    --plum:#4A2438;
+    --plum-soft:#6B3B54;
+    --rose:#D98A93;
+    --rose-deep:#C06874;
+    --gold:#C6A15B;
+    --sage:#7C9070;
+    --line:rgba(74,36,56,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--plum);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- floating petals background ---------- */
+  #petals{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;}
+  .petal{
+    position:absolute; top:-40px;
+    font-size:18px; opacity:0.55;
+    animation:fall linear infinite;
+    color:var(--rose);
+  }
+  @keyframes fall{
+    0%{transform:translateY(-5vh) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.6;}
+    100%{transform:translateY(105vh) translateX(30px) rotate(360deg); opacity:0;}
+  }
+
+  section{position:relative; z-index:2; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; text-align:center;}
+
+  /* ---------- HERO / ENVELOPE ---------- */
+  #hero{gap:18px;}
+  .eyebrow{
+    font-family:'Dancing Script', cursive;
+    font-size:1.5rem;
+    color:var(--rose-deep);
+  }
+  .envelope-wrap{
+    margin-top:10px;
+    cursor:pointer;
+    perspective:1000px;
+  }
+  .envelope{
+    width:220px; height:150px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    position:relative;
+    box-shadow:0 20px 40px -18px rgba(74,36,56,0.35);
+    transition:transform .4s ease;
+  }
+  .envelope-wrap:hover .envelope{transform:translateY(-4px);}
+  .flap{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    clip-path:polygon(0 0, 100% 0, 50% 55%);
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    transform-origin:top;
+    transition:transform .7s cubic-bezier(.6,-0.28,.5,1.3);
+    border-radius:6px 6px 0 0;
+  }
+  .envelope-wrap.open .flap{transform:rotateX(180deg);}
+  .seal{
+    position:absolute; top:38%; left:50%; transform:translate(-50%,-50%);
+    width:46px; height:46px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold), #a3813c);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Dancing Script', cursive; font-weight:700; color:#fff;
+    font-size:20px; box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    z-index:3; transition:opacity .3s ease, transform .3s ease;
+  }
+  .envelope-wrap.open .seal{opacity:0; transform:translate(-50%,-50%) scale(.4);}
+  .hint{font-size:.8rem; color:var(--plum-soft); letter-spacing:.5px; text-transform:uppercase;}
+
+  /* ---------- LETTER ---------- */
+  #letter{display:none;}
+  #letter.show{display:flex;}
+  .letter-card{
+    max-width:620px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:50px 40px;
+    box-shadow:0 30px 60px -30px rgba(74,36,56,0.3);
+  }
+  .to-line{font-family:'Dancing Script', cursive; font-size:2.6rem; color:var(--rose-deep); margin-bottom:10px;}
+  .headline{font-family:'Playfair Display', serif; font-style:italic; font-size:1.9rem; margin-bottom:24px; line-height:1.4;}
+  .letter-body{
+    font-size:1.02rem; line-height:1.9; color:var(--plum-soft);
+    text-align:left;
+    outline:none;
+  }
+  .letter-body span.name{color:var(--rose-deep); font-weight:600;}
+  .signature{
+    margin-top:30px; text-align:right; font-family:'Dancing Script', cursive;
+    font-size:1.6rem; color:var(--gold);
+  }
+  .edit-note{margin-top:18px; font-size:.75rem; color:#b3a49c; text-align:left;}
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section-title{
+    font-family:'Playfair Display', serif; font-style:italic;
+    font-size:2.1rem; margin-bottom:8px;
+  }
+  .section-sub{
+    font-family:'Dancing Script', cursive; color:var(--rose-deep); font-size:1.3rem; margin-bottom:36px;
+  }
+
+  /* ---------- GALLERY (garland style) ---------- */
+  .string{width:min(90%,700px); height:2px; background:var(--line); position:relative; margin-bottom:40px;}
+  .gallery{
+    display:flex; flex-wrap:wrap; gap:26px; justify-content:center; max-width:900px;
+  }
+  .polaroid{
+    background:#fff; padding:10px 10px 26px 10px; box-shadow:0 12px 24px -10px rgba(74,36,56,.35);
+    width:150px; transform:rotate(var(--r,0deg)); transition:transform .25s ease;
+    position:relative;
+  }
+  .polaroid:nth-child(odd){--r:-4deg;}
+  .polaroid:nth-child(even){--r:3deg;}
+  .polaroid:hover{transform:rotate(0deg) scale(1.06); z-index:5;}
+  .polaroid img{width:100%; height:150px; object-fit:cover; display:block; background:#f1e9e2;}
+  .polaroid .cap{
+    position:absolute; bottom:4px; left:0; right:0; text-align:center;
+    font-family:'Dancing Script', cursive; font-size:1rem; color:var(--plum-soft);
+  }
+  .add-photo{
+    width:150px; height:186px; border:2px dashed var(--rose); border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:var(--rose-deep); cursor:pointer; font-size:.85rem; gap:8px; background:rgba(217,138,147,.06);
+    transition:background .2s ease;
+  }
+  .add-photo:hover{background:rgba(217,138,147,.15);}
+  .add-photo .plus{font-size:1.8rem; line-height:1;}
+  #fileInput{display:none;}
+
+  /* ---------- CAKE / CANDLE ---------- */
+  .cake-wrap{display:flex; flex-direction:column; align-items:center; gap:22px;}
+  .cake{position:relative; width:160px;}
+  .flame{
+    width:10px; height:22px; background:radial-gradient(ellipse at bottom, #ffd27a, #ff8a3d 70%, transparent);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin:0 auto; transform-origin:bottom; animation:flicker 1.4s infinite ease-in-out;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  @keyframes flicker{0%,100%{transform:scaleY(1) rotate(-1deg);}50%{transform:scaleY(1.12) rotate(1deg);}}
+  .wick{width:3px; height:10px; background:#5a4632; margin:0 auto;}
+  .candle{width:8px; height:46px; background:linear-gradient(var(--rose),var(--gold)); margin:0 auto;}
+  .tier{background:var(--paper); border:1px solid var(--line); border-radius:8px 8px 4px 4px;}
+  .tier1{width:110px; height:60px; margin:0 auto;}
+  .tier2{width:150px; height:46px; margin:6px auto 0;}
+  .tier1::before, .tier2::before{
+    content:""; display:block; height:10px; margin:0 6px;
+    background:repeating-linear-gradient(90deg, var(--rose) 0 8px, transparent 8px 16px);
+    border-radius:4px;
+  }
+  .blow-instructions{font-size:.85rem; color:var(--plum-soft); max-width:340px;}
+  .blown-msg{
+    margin-top:20px; font-family:'Dancing Script', cursive; font-size:1.6rem; color:var(--rose-deep);
+    opacity:0; transform:translateY(10px); transition:all .6s ease;
+  }
+  .blown-msg.show{opacity:1; transform:translateY(0);}
+
+  /* ---------- REASONS ---------- */
+  .reasons{max-width:560px; text-align:left; display:flex; flex-direction:column; gap:16px;}
+  .reason{display:flex; gap:14px; align-items:flex-start; font-size:1rem; color:var(--plum-soft); line-height:1.6;}
+  .reason .heart{color:var(--rose-deep); flex-shrink:0; margin-top:3px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 20px; text-align:center; font-family:'Dancing Script', cursive; font-size:1.3rem; color:var(--gold);}
+
+  .scroll-cue{margin-top:26px; font-size:1.3rem; color:var(--rose); animation:bob 1.8s infinite ease-in-out;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  /* confetti canvas */
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:50;}
+
+  /* ---------- cute wiggle helper ---------- */
+  @keyframes wiggle{
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-6deg);}
+    75%{transform:rotate(6deg);}
+  }
+  .wiggle-hover:hover{animation:wiggle .4s ease;}
+
+  /* ---------- STICKERS ---------- */
+  .sticker{position:absolute; font-size:1.6rem; opacity:.8; animation:wiggle 2.6s infinite ease-in-out;}
+
+  /* ---------- SILLY QUIZ ---------- */
+  .quiz-card{
+    max-width:520px; background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:34px 30px; box-shadow:0 20px 40px -20px rgba(74,36,56,.3);
+  }
+  .quiz-q{font-family:'Playfair Display', serif; font-style:italic; font-size:1.3rem; margin-bottom:20px; min-height:2.6em;}
+  .quiz-options{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;}
+  .quiz-opt{
+    padding:10px 18px; border-radius:30px; border:1px solid var(--rose); background:transparent;
+    color:var(--rose-deep); font-family:'Poppins'; cursor:pointer; font-size:.9rem; transition:all .2s ease;
+  }
+  .quiz-opt:hover{background:var(--rose); color:#fff; transform:translateY(-2px) scale(1.03);}
+  .quiz-reply{
+    margin-top:22px; font-family:'Dancing Script', cursive; font-size:1.4rem; color:var(--gold);
+    min-height:1.6em; opacity:0; transition:opacity .4s ease;
+  }
+  .quiz-reply.show{opacity:1;}
+  .quiz-next{margin-top:18px; background:none; border:none; color:var(--sage); text-decoration:underline; cursor:pointer; font-size:.85rem;}
+
+  /* ---------- LOVE METER ---------- */
+  .meter-wrap{max-width:420px; width:100%;}
+  .meter-track{
+    width:100%; height:26px; background:#f0e2dd; border-radius:20px; overflow:hidden; position:relative;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,0.08);
+  }
+  .meter-fill{
+    height:100%; width:0%; border-radius:20px;
+    background:linear-gradient(90deg, var(--rose), var(--rose-deep), var(--gold));
+    transition:width 1.6s cubic-bezier(.2,.9,.3,1.2);
+    display:flex; align-items:center; justify-content:flex-end; color:#fff; font-size:.75rem; padding-right:8px;
+  }
+  .meter-btn{
+    margin-top:22px; padding:12px 26px; border-radius:30px; border:none;
+    background:var(--rose-deep); color:#fff; font-family:'Poppins'; font-weight:500; cursor:pointer;
+    box-shadow:0 10px 20px -8px rgba(192,104,116,.6);
+  }
+  .meter-label{margin-top:14px; font-family:'Dancing Script', cursive; font-size:1.5rem; color:var(--rose-deep); min-height:1.6em;}
+
+  /* ---------- MESSAGE JAR ---------- */
+  .jar-wrap{position:relative; cursor:pointer;}
+  .jar{
+    width:110px; height:130px; border:4px solid var(--plum-soft); border-top:none;
+    border-radius:0 0 20px 20px; background:rgba(255,255,255,.5); position:relative;
+    display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+  }
+  .jar::before{
+    content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    width:70px; height:12px; background:var(--gold); border-radius:6px;
+  }
+  .jar-notes{font-size:1.4rem; margin-bottom:10px;}
+  .jar-hint{font-size:.8rem; color:var(--plum-soft); margin-top:14px;}
+  .note-pop{
+    max-width:360px; margin-top:22px; background:var(--paper); border:1px solid var(--line); border-radius:12px;
+    padding:20px 24px; font-family:'Dancing Script', cursive; font-size:1.35rem; color:var(--rose-deep);
+    box-shadow:0 16px 30px -16px rgba(74,36,56,.3); opacity:0; transform:translateY(10px) scale(.95);
+    transition:all .35s ease; min-height:1.6em;
+  }
+  .note-pop.show{opacity:1; transform:translateY(0) scale(1);}
+
+  @media(max-width:480px){
+    .letter-card{padding:34px 22px;}
+    .to-line{font-size:2.1rem;}
+    .headline{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+<canvas id="confetti"></canvas>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="eyebrow">sebuah surat kecil, untuk hari yang besar</div>
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="seal">A</div>
+    </div>
+  </div>
+  <div class="hint">ketuk amplopnya, Amel</div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="letter-card">
+    <div class="to-line">Untuk Amel,</div>
+    <div class="headline">Selamat hari lahir, cintaku.</div>
+    <div class="letter-body" contenteditable="true" spellcheck="false">
+      Dari semua hari dalam setahun, hari ini yang paling ingin aku rayakan —
+      sebab hari ini, dunia jadi lebih baik semenjak <span class="name">Amel</span> lahir ke dalamnya.
+      <br><br>
+      Terima kasih sudah jadi alasan aku tersenyum di hari yang berat,
+      jadi rumah di tengah hari yang melelahkan, dan jadi orang yang selalu
+      aku rindukan meski baru saja bertemu.
+      <br><br>
+      Semoga di usia yang baru ini, semua yang kamu perjuangkan pelan-pelan
+      sampai di tangan. Aku ada di sini, merayakan setiap langkahmu.
+    </div>
+    <div class="signature">— selalu, untukmu</div>
+    <div class="edit-note">*tulisan di atas bisa langsung diklik dan diedit sesuai kata hatimu</div>
+  </div>
+  <div class="scroll-cue">↓</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery-section">
+  <div class="section-title">Kenangan Kita</div>
+  <div class="section-sub">tempel foto favoritmu di sini</div>
+  <div class="string"></div>
+  <div class="gallery" id="gallery">
+    <label class="add-photo" for="fileInput">
+      <span class="plus">+</span>
+      tambah foto
+    </label>
+    <input type="file" id="fileInput" accept="image/*" multiple>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section id="cake-section">
+  <div class="section-title">Buat Permohonan</div>
+  <div class="section-sub">tahan tombol lilinnya sampai padam</div>
+  <div class="cake-wrap">
+    <div class="cake">
+      <div class="flame" id="flame"></div>
+      <div class="wick"></div>
+      <div class="candle"></div>
+      <div class="tier tier1"></div>
+      <div class="tier tier2"></div>
+    </div>
+    <div class="blow-instructions">tekan &amp; tahan lilinnya (di HP: sentuh &amp; tahan)</div>
+    <button id="blowBtn" style="margin-top:6px; padding:10px 22px; border-radius:30px; border:1px solid var(--rose); background:transparent; color:var(--rose-deep); font-family:'Poppins'; cursor:pointer;">tiup lilinnya</button>
+    <div class="blown-msg" id="blownMsg">Semoga semua harapanmu diam-diam dikabulkan semesta 🤍</div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons-section">
+  <div class="section-title">Kenapa Aku Sayang Kamu</div>
+  <div class="section-sub">beberapa dari banyak alasan</div>
+  <div class="reasons">
+    <div class="reason"><span class="heart">♥</span> Karena kamu selalu dengar cerita kecilku seolah itu penting.</div>
+    <div class="reason"><span class="heart">♥</span> Karena tawamu adalah suara favoritku sepanjang hari.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu tetap lembut walau dunia sering tidak.</div>
+    <div class="reason"><span class="heart">♥</span> Karena bersamamu, hal biasa jadi terasa istimewa.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu, Amel — begitu saja, tanpa alasan lain.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu tetap cantik walau baru bangun tidur dan rambutnya berantakan.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu jago pura-pura marah padahal aslinya mau ketawa.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu selalu bilang "udah makan belum?" duluan sebelum aku sempat tanya.</div>
+    <div class="reason"><span class="heart">♥</span> Karena chat receh darimu bisa bikin hari yang paling capek jadi ringan lagi.</div>
+    <div class="reason"><span class="heart">♥</span> Karena kamu satu-satunya orang yang boleh ngambek ke aku tanpa alasan dan tetap aku bela.</div>
+  </div>
+</section>
+
+<!-- SILLY QUIZ -->
+<section id="quiz-section">
+  <div class="section-title">Kuis Receh untuk Amel</div>
+  <div class="section-sub">jawaban apapun, jawabannya tetap "aku sayang kamu"</div>
+  <div class="quiz-card wiggle-hover">
+    <div class="quiz-q" id="quizQ">Kalau lagi bete, maunya diapain sama aku?</div>
+    <div class="quiz-options" id="quizOpts">
+      <button class="quiz-opt">dipeluk</button>
+      <button class="quiz-opt">dibeliin makanan</button>
+      <button class="quiz-opt">didengerin curhatnya</button>
+      <button class="quiz-opt">dibiarin dulu, nanti juga baikan</button>
+    </div>
+    <div class="quiz-reply" id="quizReply"></div>
+    <button class="quiz-next" id="quizNext">pertanyaan lain →</button>
+  </div>
+</section>
+
+<!-- LOVE METER -->
+<section id="meter-section">
+  <div class="section-title">Love-o-Meter</div>
+  <div class="section-sub">alat ukur sayang paling akurat sedunia*</div>
+  <div class="meter-wrap">
+    <div class="meter-track"><div class="meter-fill" id="meterFill">0%</div></div>
+    <div class="meter-label" id="meterLabel"></div>
+    <div style="text-align:center;">
+      <button class="meter-btn" id="meterBtn">ukur rasa sayang</button>
+    </div>
+    <div style="font-size:.7rem; color:#b3a49c; margin-top:14px;">*hasil sudah pasti, tidak perlu dites ulang</div>
+  </div>
+</section>
+
+<!-- MESSAGE JAR -->
+<section id="jar-section">
+  <div class="section-title">Toples Kata Manis</div>
+  <div class="section-sub">ketuk toplesnya, ambil satu pesan</div>
+  <div class="jar-wrap wiggle-hover" id="jarWrap">
+    <div class="jar"><div class="jar-notes">💌💛🩷</div></div>
+    <div class="jar-hint">ketuk aku</div>
+  </div>
+  <div class="note-pop" id="notePop"></div>
+</section>
+
+<footer>
+  dibuat dengan sepenuh hati, untuk Amel 🤍
+  <div style="font-family:'Poppins'; font-size:.75rem; color:var(--plum-soft); margin-top:10px;">
+    selamat ulang tahun, sayang. semoga tahun ini lebih baik dari yang sebelumnya 🎂
+  </div>
+</footer>
+
+<script>
+// ---- floating petals ----
+const petalHost = document.getElementById('petals');
+const petalChars = ['❀','✿','♡'];
+for(let i=0;i<22;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+  p.style.left = Math.random()*100+'vw';
+  p.style.fontSize = (12+Math.random()*14)+'px';
+  p.style.animationDuration = (9+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*10)+'s';
+  petalHost.appendChild(p);
+}
+
+// ---- envelope open ----
+const envelopeWrap = document.getElementById('envelopeWrap');
+const letterSection = document.getElementById('letter');
+envelopeWrap.addEventListener('click', ()=>{
+  envelopeWrap.classList.add('open');
+  setTimeout(()=>{
+    letterSection.classList.add('show');
+    letterSection.scrollIntoView({behavior:'smooth'});
+  }, 500);
+});
+
+// ---- photo upload ----
+const fileInput = document.getElementById('fileInput');
+const gallery = document.getElementById('gallery');
+const addBtn = document.querySelector('.add-photo');
+fileInput.addEventListener('change', (e)=>{
+  [...e.target.files].forEach(file=>{
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      const card = document.createElement('div');
+      card.className='polaroid';
+      card.innerHTML = `<img src="${ev.target.result}"><div class="cap">Amel ♡</div>`;
+      gallery.insertBefore(card, addBtn);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// ---- blow candle (press & hold) ----
+const flame = document.getElementById('flame');
+const blowBtn = document.getElementById('blowBtn');
+const blownMsg = document.getElementById('blownMsg');
+let holdTimer = null, progress = 0, blown = false;
+
+function startBlow(){
+  if(blown) return;
+  clearInterval(holdTimer);
+  holdTimer = setInterval(()=>{
+    progress += 4;
+    flame.style.opacity = Math.max(0, 1 - progress/100);
+    flame.style.transform = `scaleY(${Math.max(0.1,1-progress/120)}) rotate(${(Math.random()*10-5)}deg)`;
+    if(progress>=100){
+      clearInterval(holdTimer);
+      blown = true;
+      flame.style.opacity = 0;
+      blownMsg.classList.add('show');
+      launchConfetti();
+    }
+  }, 40);
+}
+function stopBlow(){
+  clearInterval(holdTimer);
+  if(!blown){
+    progress = 0;
+    flame.style.opacity = 1;
+  }
+}
+blowBtn.addEventListener('mousedown', startBlow);
+blowBtn.addEventListener('touchstart', (e)=>{e.preventDefault(); startBlow();});
+['mouseup','mouseleave'].forEach(ev=>blowBtn.addEventListener(ev, stopBlow));
+blowBtn.addEventListener('touchend', stopBlow);
+
+// ---- confetti ----
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+function resize(){canvas.width=innerWidth; canvas.height=innerHeight;}
+resize(); addEventListener('resize', resize);
+const colors = ['#D98A93','#C6A15B','#7C9070','#4A2438'];
+function launchConfetti(){
+  const pieces = Array.from({length:120}, ()=>({
+    x: canvas.width/2 + (Math.random()-0.5)*200,
+    y: canvas.height*0.55,
+    vx:(Math.random()-0.5)*8,
+    vy:-Math.random()*10-4,
+    size:4+Math.random()*5,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    rot:Math.random()*360,
+    vr:(Math.random()-0.5)*10,
+    life:0
+  }));
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=false;
+    pieces.forEach(p=>{
+      p.life++;
+      if(p.life>140) return;
+      alive=true;
+      p.vy += 0.28;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    if(alive) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  frame();
+}
+
+// ---- extra floating stickers scattered around page ----
+const stickerEmojis = ['🎀','🍰','🌸','✨','💌','🧸','🎈'];
+document.querySelectorAll('section').forEach(sec=>{
+  for(let i=0;i<2;i++){
+    const s = document.createElement('div');
+    s.className='sticker';
+    s.textContent = stickerEmojis[Math.floor(Math.random()*stickerEmojis.length)];
+    s.style.top = (10+Math.random()*80)+'%';
+    s.style.left = Math.random()<0.5 ? (2+Math.random()*8)+'%' : (88-Math.random()*8)+'%';
+    s.style.animationDelay = (Math.random()*2)+'s';
+    sec.appendChild(s);
+  }
+});
+
+// ---- silly quiz ----
+const quizData = [
+  {q:"Kalau lagi bete, maunya diapain sama aku?", a:["dipeluk","dibeliin makanan","didengerin curhatnya","dibiarin dulu, nanti juga baikan"]},
+  {q:"Kalau aku telat bales chat, kamu...", a:["nunggu aja sambil ngambek dikit","spam chat berikutnya","telepon langsung","pura-pura nggak notice (padahal notice)"]},
+  {q:"Kado ulang tahun paling kamu suka?", a:["waktu berdua","kejutan kecil tapi bikin baper","makanan enak","pelukan gratis seumur hidup"]},
+  {q:"Kalau ditanya siapa yang paling berharga, jawabnya?", a:["Amel","Amel juga","tetap Amel","...Amel (nggak ada opsi lain)"]},
+];
+const repliesBank = [
+  "jawaban apapun tetap benar, karena aku sayang kamu 🤍",
+  "cocok! itu juga jawaban favoritku untukmu",
+  "noted, dicatat di buku 'cara bikin Amel senang'",
+  "hehe iya, aku juga maunya gitu ke kamu"
+];
+let quizIndex = 0;
+const quizQ = document.getElementById('quizQ');
+const quizOpts = document.getElementById('quizOpts');
+const quizReply = document.getElementById('quizReply');
+const quizNext = document.getElementById('quizNext');
+
+function renderQuiz(){
+  const item = quizData[quizIndex % quizData.length];
+  quizQ.textContent = item.q;
+  quizOpts.innerHTML = '';
+  quizReply.classList.remove('show');
+  quizReply.textContent = '';
+  item.a.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      quizReply.textContent = repliesBank[Math.floor(Math.random()*repliesBank.length)];
+      quizReply.classList.add('show');
+    });
+    quizOpts.appendChild(btn);
+  });
+}
+renderQuiz();
+quizNext.addEventListener('click', ()=>{ quizIndex++; renderQuiz(); });
+
+// ---- love meter ----
+const meterFill = document.getElementById('meterFill');
+const meterLabel = document.getElementById('meterLabel');
+const meterBtn = document.getElementById('meterBtn');
+const meterLabels = [
+  "hasil: sayangnya nggak muat di skala manapun",
+  "hasil: sudah melebihi kapasitas alat ukur",
+  "hasil: 100% dan terus bertambah tiap hari",
+  "hasil: alat sampai error saking banyaknya"
+];
+meterBtn.addEventListener('click', ()=>{
+  meterFill.style.width = '0%';
+  meterLabel.textContent = '';
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      meterFill.style.width = '100%';
+      meterFill.textContent = '100%';
+      meterLabel.textContent = meterLabels[Math.floor(Math.random()*meterLabels.length)];
+    }, 100);
+  });
+});
+
+// ---- message jar ----
+const jarWrap = document.getElementById('jarWrap');
+const notePop = document.getElementById('notePop');
+const sweetNotes = [
+  "Kamu itu alasan aku suka buka chat pagi-pagi.",
+  "Senyummu itu obat capek paling manjur yang aku tau.",
+  "Untung ya, dari semua orang, aku ketemu kamu.",
+  "Kamu boleh cerewet, aku tetap suka dengerin.",
+  "Semoga kamu selalu jadi versi kamu yang paling bahagia.",
+  "Kalau kangen itu ada bentuknya, bentuknya pasti kamu.",
+  "Terima kasih sudah bertahan dan terus jadi Amel yang aku sayang.",
+  "Kamu nggak perlu sempurna, buat aku kamu udah cukup lebih dari itu."
+];
+jarWrap.addEventListener('click', ()=>{
+  const note = sweetNotes[Math.floor(Math.random()*sweetNotes.length)];
+  notePop.textContent = note;
+  notePop.classList.remove('show');
+  void notePop.offsetWidth;
+  notePop.classList.add('show');
+});
+</script>
+</body>
+</html>
